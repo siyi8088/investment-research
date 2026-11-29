@@ -17,7 +17,7 @@
 1. **【制度深读 01】** [黄仁勋官复原职背后：借英伟达 11 人牌桌，一次看懂美国公司的“董事会”到底怎么运转](file:///Users/siyi/Documents/code/investment-research/articles/corporate_rules_guide/01_黄仁勋官复原职背后_借英伟达11人牌桌看懂美国公司董事会.md) ✅
    * *切入事件：* 2026 年 11 月英伟达 11 天权力风暴落幕后留下的两项永久改造（首设独立董事长＋新设国安与出口管制监督委员会）
    * *制度深挖：* 特拉华州 `DGCL § 141(a) / § 142(b)` 三层权力隔离、10:1 独立董事与四大全独董常设委员会、商业判断准则（BJR）与 `Caremark` 战时追责双态开关
-2. **【制度深读 02】** [从谷歌双代码到 Anthropic“1 股控万亿”：一次看懂美股的“股权与股票分类”](file:///Users/siyi/Documents/code/investment-research/articles/corporate_rules_guide/02_从谷歌双代码到Anthropic一股控万亿_一次看懂美股的股权与股票分类.md) ✅
+2. **【制度深读 02】** [出钱最多却没投票权？从谷歌到 Anthropic，一次看懂美股的“股票分类魔术”](file:///Users/siyi/Documents/code/investment-research/articles/corporate_rules_guide/02_出钱最多却没投票权_从谷歌到Anthropic看懂美股股票分类魔术.md) ✅
    * *切入事件：* 谷歌双代码 `GOOGL / GOOG`、Meta 2026 年 10 月推出零票 C 类股与 Anthropic 2026 年 11 月五类股上市（`ANT` ＋ 长期利益信托 LTBT）
    * *制度深挖：* 特拉华州 `DGCL § 151(a)` 契约自由、四阶股权工具演化（1 股 1 票 $\rightarrow$ AB 股 $\rightarrow$ 零票 C 股 $\rightarrow$ 五类定制积木）、双代码选购实操与日落条款
 3. **【制度深读 03】** 温蒂汉堡与马斯克的“毒丸”：华尔街恶意收购与反收购兵器谱 *(规划中)*
