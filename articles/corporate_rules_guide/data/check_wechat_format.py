@@ -185,6 +185,82 @@ def check_markdown_file(file_path: str) -> bool:
             if re.search(r"\|\s*\$[0-9]", line_masked):
                 errors.append(f"Line {idx}: Table data cell contains bare '$': {stripped[:60]}")
 
+    # Check single-line Markdown table blocks for WeChat Bug A (leading-tag line split) & Bug B (SVG 0-width overflow)
+    def _disp_w(s: str) -> int:
+        return sum(2 if ord(ch) > 127 else 1 for ch in s)
+
+    def _cell_widths(raw_cell: str) -> tuple[int, int, int]:
+        no_tags = re.sub(r"\*\*|</?sub[^>]*>|</?sup[^>]*>", "", raw_cell)
+        inner_only = re.sub(r"\$[^$]+\$", "", no_tags)
+        w_wechat = _disp_w(inner_only)
+        svg_w = 0
+        for m_svg in re.finditer(r"\$([^$]+)\$", no_tags):
+            lat = re.sub(r"\\text\{([^}]*)\}", r"\1", m_svg.group(1))
+            lat = re.sub(r"\\[a-zA-Z]+", "X", lat)
+            lat = re.sub(r"[{}_^,\\]", "", lat)
+            svg_w += max(2, _disp_w(lat) + 1)
+        return w_wechat, w_wechat + svg_w, svg_w
+
+    tbl_blocks = []
+    cur_tbl = []
+    in_f = False
+    for idx, ln in enumerate(lines, 1):
+        st = ln.strip()
+        if st.startswith("```"):
+            in_f = not in_f
+            continue
+        if in_f:
+            continue
+        if st.startswith("|"):
+            cur_tbl.append((idx, st))
+        else:
+            if cur_tbl:
+                tbl_blocks.append(cur_tbl)
+                cur_tbl = []
+    if cur_tbl:
+        tbl_blocks.append(cur_tbl)
+
+    for tbl in tbl_blocks:
+        has_br = any("<br" in row_s.lower() for _, row_s in tbl)
+        if has_br:
+            continue  # Skip <br>-formatted dual-company tables per multi-column layout design
+        data_rows = []
+        for idx, row_s in tbl:
+            if re.match(r"^\|[\s:|-]+\|?$", row_s):
+                continue
+            row_no_code = _mask_inline_code(row_s)
+            raw_cells = [c.strip() for c in row_s.strip("|").split("|")]
+            code_cells = [c.strip() for c in row_no_code.strip("|").split("|")]
+            data_rows.append((idx, raw_cells))
+            # Bug A check per cell
+            for col_i, (rc, cc) in enumerate(zip(raw_cells, code_cells), 1):
+                if re.match(r"^\*\*[^*]+\*\*\s*\S", cc):
+                    errors.append(
+                        f"Line {idx} Col {col_i}: Table cell starts with '**...**' followed by trailing content (causes WeChat 2-line split) — bold whole cell or start with plain text: {rc[:45]}"
+                    )
+                masked_cell = _check_dollar_and_math_line(idx, cc, [])
+                if re.match(r"^MATH\s*\S", masked_cell):
+                    errors.append(
+                        f"Line {idx} Col {col_i}: Table cell starts with '$...$' followed by trailing content (causes WeChat 2-line split) — add a plain-text prefix or use <sub>/<sup>: {rc[:45]}"
+                    )
+        if not data_rows:
+            continue
+        ncols = max(len(r[1]) for r in data_rows)
+        for col in range(ncols):
+            col_metrics = []
+            for idx, cells in data_rows:
+                if col < len(cells):
+                    ww, wt, sw = _cell_widths(cells[col])
+                    col_metrics.append((idx, cells[col], ww, wt, sw))
+            if not col_metrics:
+                continue
+            max_ww = max(x[2] for x in col_metrics)
+            for idx, ctext, ww, wt, sw in col_metrics:
+                if sw > 0 and wt > max_ww + 5:
+                    errors.append(
+                        f"Line {idx} Col {col+1}: Table column SVG overflow risk (w_true={wt} > max_plain_w={max_ww}) — replace '$...$' with plain text + <sub>/<sup>: {ctext[:45]}"
+                    )
+
     # Check blockquotes length (<= 300 characters each for WeChat limit)
     text_outside_code = "\n".join(outside_code_lines)
     blockquotes = re.findall(r"(?:^>.*$\n?)+", text_outside_code, re.M)

@@ -2,37 +2,51 @@
    墨滴（mdnice）微信公众号自定义 CSS 归档
    用途：直接完整复制粘贴至墨滴（mdnice.com）右侧「自定义 CSS」面板
    功能：
-     1. 消除表格单元格内使用 <br> 换行对比时的多余上下行距（主要用于《行业财报解剖》等双标的同格对照表）
-     2. 开启微信移动端表格横向丝滑滚动，防止窄屏下表头与数字被竖排挤压变形
+     1. 仅让最外层 .table-container 承担横向丝滑滚动，table 本体保持标准 display: table 盒模型
+     2. 单元格单行平铺防挤压（配合 <br> 紧凑行高兼容《行业指标》双标的上下对照表）
+     3. 锁定单元格内行内公式 SVG 与加粗保持 inline 对齐
    ========================================================================== */
 
-/* 1. 表格单元格紧凑行高与 <br> 无缝换行 */
-table td {
-  line-height: 1.25 !important;
-  vertical-align: middle !important;
+/* 1. 外层滚动容器与标准表格盒模型 */
+#nice .table-container {
+  display: block !important;
+  width: 100% !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch !important;
 }
 
-table td br {
+#nice table {
+  display: table !important;
+  width: max-content !important;
+  min-width: 100% !important;
+  border-collapse: collapse !important;
+}
+
+/* 2. 单元格单行防挤压与舒适内边距 */
+#nice table tr th,
+#nice table tr td {
+  padding: 8px 12px !important;
+  font-size: 13px !important;
+  line-height: 1.4 !important;
+  vertical-align: middle !important;
+  white-space: nowrap !important;
+  word-break: keep-all !important;
+}
+
+/* 3. 兼容双标的同格 <br> 无缝紧凑换行 */
+#nice table tr td br {
   display: inline !important;
   margin: 0 !important;
   padding: 0 !important;
 }
 
-/* 2. 开启表格在手机端的横向丝滑滑动，杜绝文字竖排挤压 */
-.table-container,
-table {
-  display: block !important;
-  width: 100% !important;
-  overflow-x: auto !important;
-  -webkit-overflow-scrolling: touch !important;
+/* 4. 锁定单元格内的行内公式 SVG、加粗与上下标为同行 inline */
+#nice table tr td .inline-equation,
+#nice table tr td .inline-equation svg,
+#nice table tr td strong,
+#nice table tr td sub,
+#nice table tr td sup {
+  display: inline !important;
   white-space: nowrap !important;
-  word-break: keep-all !important;
-}
-
-/* 3. 单元格内边距与字体微调 */
-table th,
-table td {
-  padding: 8px 12px !important;
-  white-space: nowrap !important;
-  font-size: 13px !important;
+  vertical-align: middle !important;
 }

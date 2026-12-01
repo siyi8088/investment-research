@@ -164,7 +164,7 @@
 
 ## 六、每篇文章的研究规格
 
-每篇主线文章按以下结构准备；数据口径与微信公众号排版语法统一遵循 [`.agents/rules/investment-rules.md`](file:///Users/siyi/Documents/code/investment-research/.agents/rules/investment-rules.md) 与 [`.agents/rules/wechat-publishing-rules.md`](file:///Users/siyi/Documents/code/investment-research/.agents/rules/wechat-publishing-rules.md) 。面向公众号发布时可以调整呈现，但研究底稿保留完整。
+每篇主线文章按以下结构准备；专栏写作视角与去教科书化叙事方向遵循 [`MACRO_AND_TREASURY_STANDARDS.md`](file:///Users/siyi/Documents/code/investment-research/articles/MACRO_AND_TREASURY_STANDARDS.md) ，通用数据口径与微信公众号排版语法统一遵循 [`.agents/rules/investment-rules.md`](file:///Users/siyi/Documents/code/investment-research/.agents/rules/investment-rules.md) 与 [`.agents/rules/wechat-publishing-rules.md`](file:///Users/siyi/Documents/code/investment-research/.agents/rules/wechat-publishing-rules.md) 。面向公众号发布时可以调整呈现，但研究底稿保留完整。
 
 1. **研究问题**：一个可回答的问题，写明范围与时间尺度。
 2. **先备知识**：列出读者需要调用的概念，并链接到前置篇章。
