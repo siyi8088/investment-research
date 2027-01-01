@@ -137,9 +137,8 @@
 
 文章写作与公众号发布分开。发布时遵循 [写作与发布准则](US_ETF_OPTIONS_STANDARDS.md)。不因封面或排版尚未完成而阻塞学习。
 
-## 五、资料与历史归档
+## 五、资料
 
-旧版 ETF 文章、配图、脚本及旧规划保存在 [历史目录](us_etf_options_guide/archive/previous_series/)。新版从第 01 篇重新编号，不要求沿用旧稿结构或结论。引用历史材料时重新核查数据和适用条件。
 
 行业研究参考 [行业指标专栏](industry_metrics_guide/README.md)，宏观研究参考 [美债宏观路线图](MACRO_AND_TREASURY_ROADMAP.md)。这些资料按问题调用，无须重新撰写整套企业财报分析。
 
